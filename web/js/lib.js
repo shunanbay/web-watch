@@ -70,8 +70,9 @@ window.WW = { designs: [] };
   WW.applyPalette = (node, c) => ['bg', 'face', 'fg', 'sub', 'ac'].forEach((k, i) => node.style.setProperty('--' + k, c[i]));
 
   WW.mount = (host, design, o) => {
-    const [w, h] = design.size(o);
-    const svg = WW.el('svg', { viewBox: `0 0 ${w} ${h}`, 'aria-hidden': 'true' });
+    /* x, y は、描いた形の中心を表示の中心に合わせるための補正 */
+    const [w, h, x = 0, y = 0] = design.size(o);
+    const svg = WW.el('svg', { viewBox: `${x} ${y} ${w} ${h}`, 'aria-hidden': 'true' });
     const update = design.build(svg, o);
     host.replaceChildren(svg);
     const tick = (d) => update(WW.time(d, o));

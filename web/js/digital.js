@@ -12,13 +12,13 @@
   };
 
   /* 1. モノリス */
-  add('monolith', 'モノリス', ['#e8eaec', '#f6f7f8', '#1b2430', '#76808b', '#d9532f'], (o) => [o.sec ? 850 : 700, 340], (svg) => {
+  add('monolith', 'モノリス', ['#e8eaec', '#f6f7f8', '#1b2430', '#76808b', '#d9532f'], (o) => o.sec ? [850, 340, -10.5, 9] : [700, 340, 0, 9], (svg) => {
     const f = { 'font-weight': 600 };
     const big = slots(svg, [90, 232, 468, 610], 220, 236, 'Outfit', FG, f);
     for (const y of [104, 188]) el('circle', { cx: 350, cy: y, r: 17, fill: FG }, svg);
     const wide = svg.viewBox.baseVal.width > 800;
     const sec = wide ? slots(svg, [728, 778], 220, 82, 'Outfit', AC, f) : null;
-    const line = text(svg, wide ? 425 : 350, 306, '', 34, 'Outfit', SUB, { ...f, 'letter-spacing': 3 });
+    const line = text(svg, wide ? 414.5 : 350, 306, '', 34, 'Outfit', SUB, { ...f, 'letter-spacing': 3 });
     return (t) => { big(t.hh + t.mm); sec && sec(t.ss); put(line, t.line); };
   });
 
@@ -67,7 +67,7 @@
     '14,204 96,204 80,184 30,184', '10,104 22,114 22,180 10,199 0,188 0,112', '10,5 22,24 22,90 10,100 0,92 0,16',
     '14,102 28,92 82,92 96,102 82,112 28,112'];
   add('lcd', '液晶', ['#a9b59b', '#b6c1a8', '#1d251c', '#59654f', '#1d251c'], (o) => [o.sec ? 850 : 690, 370], (svg, o) => {
-    const root = el('g', { transform: 'translate(62 84) skewX(-6)' }, svg);
+    const root = el('g', { transform: 'translate(74 84) skewX(-6)' }, svg);
     const digit = (x, y, k) => {
       const g = el('g', { transform: `translate(${x} ${y}) scale(${k})` }, root);
       const ps = POLY.map((points) => el('polygon', { points, fill: FG }, g));
@@ -89,7 +89,7 @@
   });
 
   /* 4. ニキシー管 */
-  add('nixie', 'ニキシー管', ['#0c0806', '#1a110c', '#ff9b45', '#7d5237', '#ffe0ae'], (o) => [o.sec ? 960 : 660, 380], (svg, o) => {
+  add('nixie', 'ニキシー管', ['#0c0806', '#1a110c', '#ff9b45', '#7d5237', '#ffe0ae'], (o) => o.sec ? [960, 380, -11, 3] : [660, 380, -17, 3], (svg, o) => {
     const defs = el('defs', {}, svg), gl = uid(), mesh = uid();
     const f = el('filter', { id: gl, x: '-60%', y: '-40%', width: '220%', height: '180%' }, defs);
     el('feGaussianBlur', { stdDeviation: 11 }, f);
@@ -123,7 +123,7 @@
   /* 5. 電光ドット */
   const F57 = ['0e11131519110e', '040c040404040e', '0e11010204081f', '1f02040201110e', '02060a121f0202', '1f101e0101110e', '0608101e11110e', '1f010204080808', '0e11110e11110e', '0e11110f01020c']
     .map((h) => h.match(/../g).map((x) => parseInt(x, 16)));
-  add('dots', '電光ドット', ['#070907', '#0e120f', '#ffb52e', '#5c5a4a', '#ff5a36'], (o) => [840, o.sec ? 330 : 290], (svg, o) => {
+  add('dots', '電光ドット', ['#070907', '#0e120f', '#ffb52e', '#5c5a4a', '#ff5a36'], (o) => [840, o.sec ? 330 : 290, 0, 5], (svg, o) => {
     const P = 30, X = 30, dot = (c, r) => el('circle', { cx: X + c * P, cy: 36 + r * P, r: 11.5, fill: FG }, svg);
     const digit = (c0) => {
       const ds = []; for (let r = 0; r < 7; r++) for (let c = 0; c < 5; c++) ds.push([dot(c0 + c, r), r, c]);
@@ -141,7 +141,7 @@
   });
 
   /* 6. 縦書き */
-  add('tategaki', '縦書き', ['#efe9dc', '#f7f2e7', '#26211c', '#8a7f70', '#b8321f'], (o) => [o.sec ? 560 : 450, 560], (svg, o) => {
+  add('tategaki', '縦書き', ['#efe9dc', '#f7f2e7', '#26211c', '#8a7f70', '#b8321f'], (o) => [o.sec ? 560 : 450, 560, 6, -4], (svg, o) => {
     const col = (x, y, size, step, fill = FG, font = 'Shippori Mincho') => {
       const ns = [...Array(9)].map((_, i) => text(svg, x, y + i * step, '', size, font, fill, { 'font-weight': 600 }));
       return (s) => ns.forEach((n, i) => put(n, s[i] || ''));
@@ -160,7 +160,7 @@
   });
 
   /* 7. 輪郭: 分の数字が、秒とともに下から満ちていく */
-  add('outline', '輪郭', ['#1c3d5a', '#17334c', '#f4efe3', '#8fabc0', '#ff8a5b'], [880, 500], (svg, o) => {
+  add('outline', '輪郭', ['#1c3d5a', '#17334c', '#f4efe3', '#8fabc0', '#ff8a5b'], [880, 500, 2.5, -4.5], (svg, o) => {
     const clip = uid(), r = el('rect', { x: 430, y: 0, width: 450, height: 400 }, el('clipPath', { id: clip }, el('defs', {}, svg)));
     const h = slots(svg, [130, 324], 398, 430, 'Anton', FG);
     const g = el('g', { 'clip-path': `url(#${clip})` }, svg);
@@ -176,7 +176,7 @@
 
   /* 8. ことば時計: 36文字だけで全時刻を読める */
   const WORDS = '只今午前後零十一二三四五六七八九時二三四五十一二三四五六七八九分丁度です';
-  add('kotoba', 'ことば時計', ['#101418', '#181e24', '#f5e9c8', '#59636d', '#e8a33d'], (o) => [560, o.sec ? 590 : 560], (svg, o) => {
+  add('kotoba', 'ことば時計', ['#101418', '#181e24', '#f5e9c8', '#59636d', '#e8a33d'], (o) => o.sec ? [560, 590, 1, 13] : [560, 560, 1, 4.5], (svg, o) => {
     const cells = [...WORDS].map((c, i) => text(svg, 65 + (i % 6) * 86, 92 + Math.floor(i / 6) * 86, c, 58, 'Zen Kaku Gothic New', FG, { 'font-weight': 700 }));
     const bar = o.sec ? [...Array(60)].map((_, i) => el('rect', { x: 36 + i * 8.24, y: 562, width: 3.6, height: 12, fill: AC }, svg)) : [];
     return (t) => {
@@ -197,9 +197,9 @@
   });
 
   /* 9. テープ: 目盛りが中央線を流れていく */
-  add('tape', 'テープ', ['#23201d', '#2d2925', '#f1e6d2', '#9b8d78', '#ff6b4a'], (o) => [840, o.sec ? 520 : 420], (svg, o) => {
+  add('tape', 'テープ', ['#23201d', '#2d2925', '#f1e6d2', '#9b8d78', '#ff6b4a'], (o) => [840, o.sec ? 520 : 420, 0, -8], (svg, o) => {
     const row = (y, h, size, pitch, mod, lab) => {
-      const K = Math.ceil(420 / pitch) + 1, g = el('g', {}, svg);
+      const K = Math.ceil(420 / pitch) + 1, g = el('g', { 'clip-path': `url(#${clip})` }, svg);
       el('rect', { x: 0, y, width: 840, height: h, rx: 10, fill: FACE }, under);
       const items = [];
       for (let i = -K; i <= K; i++) items.push([i,
@@ -216,7 +216,8 @@
         }
       };
     };
-    const under = el('g', {}, svg);
+    const under = el('g', {}, svg), clip = uid();
+    el('rect', { x: 0, y: 0, width: 840, height: 520 }, el('clipPath', { id: clip }, el('defs', {}, svg)));
     const h = row(20, 170, 138, 230, 24, (n) => o.h24 ? WW.p2(n) : String(n % 12 || 12));
     const m = row(206, 130, 100, 170, 60, WW.p2);
     const s = o.sec ? row(352, 84, 54, 110, 60, WW.p2) : null;

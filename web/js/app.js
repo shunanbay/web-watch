@@ -54,7 +54,7 @@
   /* ---------- 表示への反映 ---------- */
   let cur = null, curKey = '', lastRatio = 0;
   const opts = (x) => ({ sec: S.sec, date: S.date, h24: S.h24, smooth: S.smooth, ...x });
-  const SHIFT = { off: 0, std: 0.03, wide: 0.13 };
+  const SHIFT = { off: 0, std: 0.01, wide: 0.13 };
 
   function layout() {
     if (!cur) return;
@@ -232,12 +232,12 @@
       h('h2', { textContent: 'おまかせ設定' }),
       h('div', { className: 'presets' }, ...[
         ['off', 'オフ', '何も動かしません。液晶画面で短時間使うとき向けです。'],
-        ['std', '標準', '1分ごとに位置を少しずらし、30分ごとに配色を変えます。'],
+        ['std', '標準', '1分ごとに位置をわずかにずらし、30分ごとに配色を変えます。'],
         ['max', '強め（有機EL向け）', '画面を大きく漂い、10分ごとに配色、30分ごとにデザインを変え、夜は暗くします。'],
       ].map(([id, n, t]) => press(h('button', { type: 'button', onclick: () => pick({ ...PRESETS[id] }) }, n, h('small', { textContent: t })),
         Object.entries(PRESETS[id]).every(([k, v]) => S[k] === v)))),
       h('h2', { textContent: '位置' }),
-      select('shift', '表示位置を動かす', [['off', 'しない'], ['std', '少し'], ['wide', '大きく']], '「大きく」は時計を少し小さくします'),
+      select('shift', '表示位置を動かす', [['off', 'しない'], ['std', '少し'], ['wide', '大きく']], '「少し」は気づかない程度。「大きく」は中心から離れて漂います'),
       S.shift !== 'off' ? select('shiftEvery', '動かす間隔', [[15, '15秒'], [30, '30秒'], [60, '1分'], [180, '3分'], [300, '5分']]) : null,
       h('h2', { textContent: '色とデザイン' }),
       select('colorEvery', '配色を変える', every([0, 1, 5, 10, 30, 60, 180])),
