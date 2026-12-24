@@ -1,0 +1,4 @@
+widget/bin/
+widget/obj/
+dist/
+.claude/

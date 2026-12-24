@@ -1,0 +1,11 @@
+/* 各フォントは SIL Open Font License 1.1。必要な文字だけに絞って同梱 */
+@font-face{font-family:"Outfit";font-weight:600;font-display:block;src:url("../fonts/outfit-600.woff2") format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:500;font-display:block;src:url("../fonts/barlow-condensed-500.woff2") format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:block;src:url("../fonts/barlow-condensed-700.woff2") format("woff2")}
+@font-face{font-family:"Nixie One";font-weight:400;font-display:block;src:url("../fonts/nixie-one-400.woff2") format("woff2")}
+@font-face{font-family:"Anton";font-weight:400;font-display:block;src:url("../fonts/anton-400.woff2") format("woff2")}
+@font-face{font-family:"Bodoni Moda";font-weight:500;font-display:block;src:url("../fonts/bodoni-moda-500.woff2") format("woff2")}
+@font-face{font-family:"Jost";font-weight:400;font-display:block;src:url("../fonts/jost-400.woff2") format("woff2")}
+@font-face{font-family:"Jost";font-weight:600;font-display:block;src:url("../fonts/jost-600.woff2") format("woff2")}
+@font-face{font-family:"Shippori Mincho";font-weight:600;font-display:block;src:url("../fonts/shippori-mincho-600.woff2") format("woff2")}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:700;font-display:block;src:url("../fonts/zen-kaku-gothic-new-700.woff2") format("woff2")}
